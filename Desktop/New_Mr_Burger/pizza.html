@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>New Mr Burger - Special Pizzas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fffaf5; color: #1a1a2e; }
+
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(15px); box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08); z-index: 1000; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+        @media (min-width: 768px) { .navbar { padding: 12px 40px; } }
+        
+        .logo { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.3s; }
+        .logo:hover { transform: scale(1.05); }
+        .logo i { font-size: 24px; color: #e67e22; }
+        .logo span { font-size: 18px; font-weight: 800; color: #e67e22; }
+        @media (min-width: 768px) { .logo i { font-size: 28px; } .logo span { font-size: 22px; } }
+        
+        .nav-links { display: none; gap: 20px; }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+        
+        .nav-item { position: relative; color: #1e2a2e; text-decoration: none; font-weight: 600; padding-bottom: 5px; }
+        .nav-item:hover { color: #e67e22; }
+        .nav-item::after { content: ''; position: absolute; width: 0%; height: 3px; bottom: 0; left: 0; background: #e67e22; transition: 0.3s; }
+        .nav-item:hover::after { width: 100%; }
+
+        .dropdown { position: relative; cursor: pointer; }
+        .dropdown-btn { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+        .dropdown-content { position: absolute; top: 100%; left: 0; background: white; min-width: 180px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease; z-index: 100; border: 1px solid #f0e4d4; }
+        .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-content a { display: block; padding: 12px 18px; color: #1e2a2e; text-decoration: none; font-weight: 500; border-bottom: 1px solid #f0e4d4; }
+        .dropdown-content a:last-child { border-bottom: none; }
+        .dropdown-content a:hover { background: #fff2e9; color: #e67e22; }
+
+        .mobile-menu-toggle { display: block; font-size: 28px; cursor: pointer; color: #1e2a2e; }
+        @media (min-width: 768px) { .mobile-menu-toggle { display: none; } }
+        
+        .mobile-menu { position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100%; background: white; z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 25px rgba(0,0,0,0.1); padding-top: 70px; overflow-y: auto; }
+        .mobile-menu.open { right: 0; }
+        .mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; display: none; }
+        .mobile-overlay.active { display: block; }
+        .mobile-nav-item { display: block; padding: 15px 20px; color: #1e2a2e; text-decoration: none; font-weight: 600; border-bottom: 1px solid #f0e4d4; }
+        .mobile-dropdown-btn { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; font-weight: 600; cursor: pointer; border-bottom: 1px solid #f0e4d4; }
+        .mobile-dropdown-content { display: none; background: #fef8f0; }
+        .mobile-dropdown-content a { display: block; padding: 12px 35px; color: #1e2a2e; text-decoration: none; border-bottom: 1px solid #f0e4d4; }
+        .mobile-dropdown.open .mobile-dropdown-content { display: block; }
+
+        .bag-icon { position: relative; cursor: pointer; background: #e67e22; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        @media (min-width: 768px) { .bag-icon { width: 46px; height: 46px; } }
+        .bag-icon i { font-size: 20px; color: white; }
+        @media (min-width: 768px) { .bag-icon i { font-size: 24px; } }
+        .bag-count { position: absolute; top: -8px; right: -8px; background: #c0392b; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+
+        .hero-simple { margin-top: 70px; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 40px 20px; text-align: center; }
+        @media (min-width: 768px) { .hero-simple { margin-top: 80px; padding: 50px 30px; } }
+        .hero-simple h1 { font-size: 32px; font-weight: 800; }
+        @media (min-width: 768px) { .hero-simple h1 { font-size: 42px; } }
+        
+        .menu-section { padding: 40px 20px; }
+        @media (min-width: 768px) { .menu-section { padding: 60px 40px; } }
+        .section-title { text-align: center; font-size: 28px; margin-bottom: 35px; }
+        @media (min-width: 768px) { .section-title { font-size: 34px; margin-bottom: 45px; } }
+        
+        .pizza-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        @media (min-width: 768px) { .pizza-grid { gap: 35px; } }
+        
+        .pizza-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); transition: 0.25s ease; border: 1px solid #f3e1d2; cursor: pointer; }
+        .pizza-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); }
+        .card-img { height: 180px; overflow: hidden; }
+        @media (min-width: 768px) { .card-img { height: 200px; } }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card-info { padding: 15px; }
+        @media (min-width: 768px) { .card-info { padding: 18px; } }
+        
+        .add-btn { width: 100%; background: #e67e22; border: none; padding: 12px; border-radius: 50px; font-weight: 700; color: white; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-top: 10px; transition: background 0.2s; font-size: 14px; }
+        .add-btn:hover { background: #d35400; }
+        
+        .view-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 2000; justify-content: center; align-items: center; }
+        .view-modal-content { background: white; width: 90%; max-width: 450px; border-radius: 32px; overflow: hidden; }
+        .stepper-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff2e9; padding: 8px 12px; border-radius: 60px; }
+        .stepper-btn { width: 44px; height: 44px; border-radius: 50%; background: #e67e22; color: white; border: none; font-size: 22px; cursor: pointer; }
+        .stepper-btn:hover { background: #d35400; }
+        .quantity-input { width: 80px; text-align: center; font-size: 18px; font-weight: bold; border: 2px solid #e67e22; border-radius: 30px; padding: 10px; }
+        
+        .bag-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1500; }
+        .bag-iframe { width: 100%; height: 100%; border: none; }
+        .bag-close-btn { position: fixed; top: 15px; right: 15px; width: 40px; height: 40px; background: #e67e22; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1600; color: white; font-size: 18px; }
+        @media (min-width: 768px) { .bag-close-btn { top: 20px; right: 20px; width: 45px; height: 45px; } }
+        
+        .toast-msg { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #2c3e2f; color: white; padding: 10px 20px; border-radius: 50px; z-index: 2500; display: none; font-weight: 500; font-size: 12px; white-space: nowrap; }
+        @media (max-width: 550px) { .toast-msg { white-space: normal; width: 85%; text-align: center; font-size: 11px; } }
+        
+        footer { background: #1e2a2e; color: #d9c2aa; text-align: center; padding: 20px; margin-top: 30px; font-size: 12px; }
+        @media (min-width: 768px) { footer { padding: 28px; font-size: 14px; } }
+        
+        .price-tag { font-size: 1.4rem; font-weight: 800; color: #e67e22; }
+        .pizza-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 5px; }
+        .quick-btns { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+        .qty-btn { flex: 1; background: #f0e4d4; border: none; padding: 8px; border-radius: 30px; font-weight: 600; color: #e67e22; cursor: pointer; transition: 0.2s; min-width: 50px; }
+        .qty-btn:hover { background: #e67e22; color: white; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fas fa-utensils"></i>
+            <span>Mr</span><span>Pizza</span>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <div class="dropdown">
+                <div class="dropdown-btn">Menu <i class="fas fa-chevron-down"></i></div>
+                <div class="dropdown-content">
+                    <a href="biryani.html">🍗 Chicken Biryani</a>
+                    <a href="burger.html">🍔 Special Burger</a>
+                    <a href="pizza.html">🍕 Fajita Pizza</a>
+                </div>
+            </div>
+            <a href="#" class="nav-item">About</a>
+            <a href="#" class="nav-item">Contact</a>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <div class="bag-icon" id="shoppingBagIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="bag-count" id="bagCountDisplay">0</span>
+            </div>
+            <div class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-item">🏠 Home</a>
+        <div class="mobile-dropdown" id="mobileDropdown">
+            <div class="mobile-dropdown-btn">🍔 Menu <i class="fas fa-chevron-down"></i></div>
+            <div class="mobile-dropdown-content">
+                <a href="biryani.html">🍗 Chicken Biryani</a>
+                <a href="burger.html">🍔 Special Burger</a>
+                <a href="pizza.html">🍕 Fajita Pizza</a>
+            </div>
+        </div>
+        <a href="#" class="mobile-nav-item">📸 Gallery</a>
+        <a href="#" class="mobile-nav-item">📞 Contact</a>
+    </div>
+
+    <section class="hero-simple">
+        <h1>Special <span>Pizza Collection</span></h1>
+        <p>Cheesy, Fresh & Delicious | 1 Pizza to 50 Pizzas</p>
+        <div class="badge-kg" style="margin-top: 16px; display: inline-block; background: #ffffffcc; padding: 6px 20px; border-radius: 40px; font-size: 12px;">🍕 1, 2, 3, 4, 5 ... 50 Pizzas</div>
+    </section>
+
+    <section class="menu-section">
+        <h2 class="section-title">Our <span>Pizza</span> Collection</h2>
+        <div class="pizza-grid" id="pizzaGrid"></div>
+    </section>
+
+    <!-- Modal for Quantity Selection -->
+    <div class="view-modal" id="viewModal">
+        <div class="view-modal-content">
+            <div class="close-view" id="closeViewModalBtn" style="display: flex; justify-content: flex-end; padding: 12px 20px 0; font-size: 28px; cursor: pointer;">&times;</div>
+            <img id="modalImage" class="view-modal-img" style="width: 100%; height: 200px; object-fit: cover;">
+            <div class="view-modal-body" style="padding: 20px;">
+                <h3 id="modalName" style="font-size: 1.5rem; font-weight: 800;">Fajita Pizza</h3>
+                <div class="view-price" id="modalPrice" style="font-size: 1.8rem; font-weight: 800; color: #e67e22; margin: 10px 0;">Rs. 0</div>
+                
+                <label style="font-weight: 600; display: block; margin-bottom: 8px;">Enter Quantity (Pizzas):</label>
+                <div class="stepper-wrapper">
+                    <button class="stepper-btn" id="decrementPiece">−</button>
+                    <input type="number" id="quantityInput" class="quantity-input" value="1" min="1" max="50" step="1">
+                    <button class="stepper-btn" id="incrementPiece">+</button>
+                </div>
+                
+                <div class="quick-btns">
+                    <button class="qty-btn" data-qty="1">1 pc</button>
+                    <button class="qty-btn" data-qty="2">2 pc</button>
+                    <button class="qty-btn" data-qty="3">3 pc</button>
+                    <button class="qty-btn" data-qty="5">5 pc</button>
+                    <button class="qty-btn" data-qty="10">10 pc</button>
+                    <button class="qty-btn" data-qty="20">20 pc</button>
+                </div>
+                
+                <button class="add-to-bag-view" id="addFromViewBtn" style="width: 100%; background: #27ae60; padding: 14px; border: none; border-radius: 60px; font-weight: 800; color: white; margin-top: 20px; cursor: pointer;"><i class="fas fa-shopping-bag"></i> Add to Shopping Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bag-page" id="bagPage">
+        <div class="bag-close-btn" id="closeBagPageBtn"><i class="fas fa-times"></i></div>
+        <iframe class="bag-iframe" id="bagIframe" src="Card.html"></iframe>
+    </div>
+
+    <div class="toast-msg" id="toastMessage"></div>
+    <footer><i class="fas fa-fire"></i> 10+ Special Pizzas | 1 Pizza to 50 Pizzas | Cheesy & Delicious</footer>
+
+    <script>
+        // 10 Pakistani Pizzas with prices between 500-600
+        const pizzaList = [
+            { id: 1, name: "Chicken Fajita Pizza", pricePerPiece: 550, image: "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=500&h=350&fit=crop" },
+            { id: 2, name: "Chicken Tikka Pizza", pricePerPiece: 580, image: "https://images.unsplash.com/photo-1593504049359-74330189a345?w=500&h=350&fit=crop" },
+            { id: 3, name: "Pepperoni Pizza", pricePerPiece: 600, image: "https://images.unsplash.com/photo-1628840042765-356cda07504e?w=500&h=350&fit=crop" },
+            { id: 4, name: "Margherita Pizza", pricePerPiece: 500, image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=500&h=350&fit=crop" },
+            { id: 5, name: "BBQ Chicken Pizza", pricePerPiece: 580, image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&h=350&fit=crop" },
+            { id: 6, name: "Supreme Pizza", pricePerPiece: 600, image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=500&h=350&fit=crop" },
+            { id: 7, name: "Vegetarian Pizza", pricePerPiece: 520, image: "https://images.unsplash.com/photo-1571066811602-716837dc6819?w=500&h=350&fit=crop" },
+            { id: 8, name: "Hawaiian Pizza", pricePerPiece: 560, image: "https://images.unsplash.com/photo-1534308983496-4fabb1a015ee?w=500&h=350&fit=crop" },
+            { id: 9, name: "Mushroom Pizza", pricePerPiece: 540, image: "https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=500&h=350&fit=crop" },
+            { id: 10, name: "Cheese Lovers Pizza", pricePerPiece: 590, image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500&h=350&fit=crop" }
+        ];
+
+        let bagItems = [];
+
+        function loadCart() {
+            const saved = localStorage.getItem('biryani_orders_list');
+            bagItems = saved ? JSON.parse(saved) : [];
+            document.getElementById('bagCountDisplay').innerText = bagItems.length;
+        }
+
+        function saveCart() {
+            localStorage.setItem('biryani_orders_list', JSON.stringify(bagItems));
+            document.getElementById('bagCountDisplay').innerText = bagItems.length;
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'ORDERS_DATA', orders: bagItems }, '*');
+            }
+        }
+
+        function showToast(msg, bg) {
+            const toast = document.getElementById('toastMessage');
+            toast.style.backgroundColor = bg;
+            toast.innerText = msg;
+            toast.style.display = "block";
+            setTimeout(() => toast.style.display = "none", 2000);
+        }
+
+        function addToBag(pizza, pieces) {
+            if (pieces < 1) return showToast("Minimum 1 pizza required", "#c0392b");
+            if (pieces > 50) return showToast("Maximum 50 pizzas", "#c0392b");
+            const existing = bagItems.findIndex(i => i.id === pizza.id);
+            const total = pizza.pricePerPiece * pieces;
+            if (existing !== -1) {
+                bagItems[existing].weightKg = pieces;
+                bagItems[existing].totalPrice = total;
+                showToast(`${pizza.name} updated to ${pieces} pizza(s)`, "#e67e22");
+            } else {
+                bagItems.push({ id: pizza.id, name: pizza.name, weightKg: pieces, totalPrice: total, pricePerKg: pizza.pricePerPiece, image: pizza.image });
+                showToast(`${pizza.name} (${pieces} pizza) added to bag`, "#27ae60");
+            }
+            saveCart();
+        }
+
+        function generateCards() {
+            const grid = document.getElementById('pizzaGrid');
+            grid.innerHTML = pizzaList.map(p => `
+                <div class="pizza-card" data-id="${p.id}">
+                    <div class="card-img"><img src="${p.image}" alt="${p.name}"></div>
+                    <div class="card-info">
+                        <div class="pizza-name"><i class="fas fa-pizza-slice"></i> ${p.name}</div>
+                        <div class="price-tag">Rs. ${p.pricePerPiece}<small style="font-size: 0.7rem;">/pizza</small></div>
+                        <button class="add-btn" data-id="${p.id}"><i class="fas fa-shopping-bag"></i> Add to Shopping Bag</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Add to bag buttons - opens modal
+            document.querySelectorAll('.add-btn').forEach(btn => {
+                const id = parseInt(btn.dataset.id);
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const pizza = pizzaList.find(p => p.id === id);
+                    openModal(pizza);
+                });
+            });
+            
+            // Card click also opens modal
+            document.querySelectorAll('.pizza-card').forEach((card, index) => {
+                card.addEventListener('click', () => {
+                    const pizza = pizzaList[index];
+                    openModal(pizza);
+                });
+            });
+        }
+
+        let currentPizza = null;
+        const quantityInput = document.getElementById('quantityInput');
+        
+        function openModal(p) {
+            currentPizza = p;
+            document.getElementById('modalImage').src = p.image;
+            document.getElementById('modalName').innerHTML = `<i class="fas fa-pizza-slice"></i> ${p.name}`;
+            quantityInput.value = 1;
+            updateModalPrice();
+            document.getElementById('viewModal').style.display = 'flex';
+        }
+        
+        function updateModalPrice() {
+            const pieces = parseInt(quantityInput.value) || 1;
+            const total = currentPizza.pricePerPiece * pieces;
+            document.getElementById('modalPrice').innerHTML = `Rs. ${total.toLocaleString()}`;
+        }
+        
+        function incPiece() {
+            let val = parseInt(quantityInput.value) || 1;
+            if (val < 50) {
+                quantityInput.value = val + 1;
+                updateModalPrice();
+            }
+        }
+        
+        function decPiece() {
+            let val = parseInt(quantityInput.value) || 1;
+            if (val > 1) {
+                quantityInput.value = val - 1;
+                updateModalPrice();
+            }
+        }
+        
+        function setPieces(qty) {
+            quantityInput.value = qty;
+            updateModalPrice();
+        }
+
+        function openBag() {
+            document.getElementById('bagPage').style.display = 'block';
+            document.getElementById('bagIframe').src = document.getElementById('bagIframe').src;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeBag() {
+            document.getElementById('bagPage').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileDropdown = document.getElementById('mobileDropdown');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+        
+        if (mobileDropdown) {
+            const dropdownBtn = mobileDropdown.querySelector('.mobile-dropdown-btn');
+            dropdownBtn.addEventListener('click', () => {
+                mobileDropdown.classList.toggle('open');
+            });
+        }
+
+        // Event Listeners
+        document.getElementById('shoppingBagIcon').addEventListener('click', openBag);
+        document.getElementById('closeBagPageBtn').addEventListener('click', closeBag);
+        document.getElementById('closeViewModalBtn').addEventListener('click', () => document.getElementById('viewModal').style.display = 'none');
+        document.getElementById('addFromViewBtn').addEventListener('click', () => { 
+            const pieces = parseInt(quantityInput.value) || 1;
+            addToBag(currentPizza, pieces); 
+            document.getElementById('viewModal').style.display = 'none'; 
+        });
+        document.getElementById('incrementPiece').addEventListener('click', incPiece);
+        document.getElementById('decrementPiece').addEventListener('click', decPiece);
+        
+        // Quantity input change
+        quantityInput.addEventListener('change', () => {
+            let val = parseInt(quantityInput.value) || 1;
+            if (val < 1) val = 1;
+            if (val > 50) val = 50;
+            quantityInput.value = val;
+            updateModalPrice();
+        });
+        
+        // Quick buttons in modal
+        document.querySelectorAll('.quick-btns .qty-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const qty = parseInt(btn.dataset.qty);
+                setPieces(qty);
+            });
+        });
+        
+        window.addEventListener('click', (e) => { 
+            if (e.target === document.getElementById('viewModal')) 
+                document.getElementById('viewModal').style.display = 'none'; 
+        });
+
+        window.addEventListener('storage', (e) => { 
+            if (e.key === 'biryani_orders_list') loadCart(); 
+        });
+        
+        window.addEventListener('message', (e) => { 
+            if (e.data?.type === 'GET_ORDERS') 
+                e.source.postMessage({ type: 'ORDERS_DATA', orders: bagItems }, '*'); 
+        });
+
+        generateCards();
+        loadCart();
+    </script>
+</body>
+</html>

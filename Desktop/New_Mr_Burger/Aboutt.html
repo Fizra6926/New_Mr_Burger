@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Foodie Haven</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #ffa502;
+            --text-dark: #2f3542;
+            --text-light: #747d8c;
+            --bg-light: #f1f2f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        /* --- Story Section --- */
+        .story-section {
+            padding: 80px 10%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .story-content {
+            flex: 1;
+        }
+
+        .story-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .story-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .story-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+        }
+
+        .story-image img:hover {
+            transform: scale(1.03);
+        }
+
+        /* --- Features Section --- */
+        .features-section {
+            background-color: var(--bg-light);
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .features-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--text-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.2);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            padding: 80px 10%;
+            text-align: center;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            background: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .cta-btn:hover {
+            background: var(--text-dark);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .story-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 5%;
+            }
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 data-aos="zoom-in" data-aos-duration="1000">About Our Food</h1>
+        <p data-aos="fade-up" data-aos-duration="1200" data-aos-delay="200">Delivering happiness to your plate with fresh ingredients and authentic flavors.</p>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="story-image" data-aos="fade-right" data-aos-duration="1000">
+            <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&q=80" class="w-full h-56 object-cover" alt="Chef cooking">
+        </div>
+        <div class="story-content" data-aos="fade-left" data-aos-duration="1000">
+            <h2>Our Delicious Journey</h2>
+            <p>Humari kahani shuru hoti hai ek chote se kitchen se, jahan humara maqsad sirf khana banana nahi, balki logon ko ek behtareen zaiqa dena tha. Aaj hum shehar ke sabse pasandeeda food spots mein se ek hain.</p>
+            <p>Hum sirf behtareen aur fresh ingredients istemal karte hain, taake har bite mein aapko pyaar aur taste mehsoos ho. Humara menu har umar ke logon ke liye design kiya gaya hai.</p>
+            <a href="biryani.html" class="cta-btn" style="background: var(--primary-color); color: white; margin-top: 10px;">Explore Menu</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <h2 data-aos="fade-up">Why People Choose Us?</h2>
+        <div class="features-grid">
+            
+            <div class="feature-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+                <i class="fa-solid fa-leaf"></i>
+                <h3>Fresh Ingredients</h3>
+                <p>Hum rozana fresh sabziyan aur organic masalay use karte hain taake aapko best quality mil sake.</p>
+            </div>
+
+            <div class="feature-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Fast Delivery</h3>
+                <p>Garam aur mazedar khana aapke darwaze par sirf 30 minutes ke andar pohnchaya jata hai.</p>
+            </div>
+
+            <div class="feature-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+                <i class="fa-solid fa-utensils"></i>
+                <h3>Master Chefs</h3>
+                <p>Humare paas tajurbakar chefs ki team hai jo har dish ko perfection ke sath tayar karti hai.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section" data-aos="zoom-in" data-aos-duration="1000">
+        <h2>Craving Something Delicious?</h2>
+        <p>Order now and get 20% off on your first meal!</p>
+        <a href="#order" class="cta-btn">Order Now</a>
+    </section>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true, // Animation sirf ek dafa hogi jab scroll hoga
+            offset: 100 // Element 100px screen mein aane par animate hoga
+        });
+    </script>
+
+</body>
+</html>

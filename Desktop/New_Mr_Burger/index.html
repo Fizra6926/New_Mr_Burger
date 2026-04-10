@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>New Mr Burger | Fastest Food Delivery</title>
+    
+    <link rel="shortcut icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #fff6e5;
+            --text-color: #111111;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --card-bg: #ffffff;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --primary-accent: #ff9900;
+        }
+        body.dark {
+            --bg-color: #1a1a1a;
+            --text-color: #f5f5f5;
+            --glass-bg: rgba(26, 26, 26, 0.95);
+            --card-bg: #2a2a2a;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg-color); color: var(--text-color); transition: background-color 0.4s ease, color 0.4s ease; overflow-x: hidden; }
+        
+        @media (pointer: fine) { * { cursor: none; } }
+        #cursor { position: fixed; top: 0; left: 0; width: 20px; height: 20px; background: linear-gradient(45deg, #ffcc00, #ff6600); box-shadow: 0 0 15px rgba(255, 102, 0, 0.8); border-radius: 50%; pointer-events: none; z-index: 999999; transform: translate(-50%, -50%); transition: width 0.2s, height 0.2s; display: block; }
+        @media (max-width: 768px) { #cursor { display: none !important; } * { cursor: auto !important; } }
+        
+        header { position: fixed; top: 0; width: 100%; backdrop-filter: blur(15px); background: var(--glass-bg); border-bottom: 1px solid var(--border-color); z-index: 1000; transition: all 0.3s ease; }
+        .nav-item { position: relative; color: var(--text-color); padding-bottom: 5px; text-decoration: none; font-weight: 600; display: block; padding: 12px 20px; }
+        .nav-item::after { content: ''; position: absolute; width: 0%; height: 3px; bottom: 0; left: 0; background: var(--primary-accent); transition: 0.3s; }
+        .nav-item:hover::after { width: 100%; }
+        .nav-item:hover { color: #ff9900; }
+
+        .dropdown { position: relative; cursor: pointer; }
+        .dropdown-btn { display: flex; align-items: center; gap: 5px; padding: 12px 20px; font-weight: 600; }
+        .dropdown-content { position: absolute; top: 100%; left: 0; background: var(--card-bg); min-width: 220px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease; z-index: 100; border: 1px solid var(--border-color); }
+        .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-content a { display: block; padding: 12px 20px; color: var(--text-color); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--border-color); transition: background 0.2s; }
+        .dropdown-content a:last-child { border-bottom: none; }
+        .dropdown-content a:hover { background: #fff2e9; color: #ff9900; }
+        body.dark .dropdown-content a:hover { background: #3a3a3a; }
+
+        .mobile-menu { position: fixed; top: 0; right: -100%; width: 80%; max-width: 320px; height: 100%; background: var(--card-bg); z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 25px rgba(0,0,0,0.1); padding-top: 80px; overflow-y: auto; }
+        .mobile-menu.open { right: 0; }
+        .mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; display: none; }
+        .mobile-overlay.active { display: block; }
+        .mobile-nav-item { display: block; padding: 15px 25px; color: var(--text-color); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--border-color); }
+        .mobile-nav-item:hover { background: #fff2e9; color: #ff9900; }
+        .mobile-dropdown-btn { display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; font-weight: 600; cursor: pointer; border-bottom: 1px solid var(--border-color); }
+        .mobile-dropdown-content { display: none; background: rgba(0,0,0,0.03); }
+        .mobile-dropdown-content a { display: block; padding: 12px 40px; color: var(--text-color); text-decoration: none; border-bottom: 1px solid var(--border-color); }
+        .mobile-dropdown-content a:hover { background: #fff2e9; color: #ff9900; }
+        .mobile-dropdown.open .mobile-dropdown-content { display: block; }
+        .menu-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--text-color); }
+        @media (max-width: 768px) { .desktop-nav { display: none; } .menu-toggle { display: block; } }
+
+        .float-anim { animation: float 4s ease-in-out infinite; }
+        .float-anim-delay { animation: float 4s ease-in-out infinite reverse; }
+        @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0); } }
+
+        .tape-wrapper { position: absolute; bottom: -20px; left: -5%; width: 110%; background: var(--primary-accent); color: #000; transform: rotate(-2deg); padding: 15px 0; z-index: 50; overflow: hidden; }
+        .tape-text { font-family: 'Syncopate', sans-serif; font-size: 1.5rem; font-weight: 800; white-space: nowrap; display: inline-block; animation: tapeScroll 20s linear infinite; }
+        @keyframes tapeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .marquee-container { overflow: hidden; white-space: nowrap; padding: 60px 0; }
+        .marquee-track { display: inline-block; animation: marquee 25s linear infinite; }
+        .marquee-track img { width: 250px; height: 180px; object-fit: cover; border-radius: 20px; display: inline-block; margin: 0 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); transition: transform 0.3s; }
+        .marquee-track img:hover { transform: scale(1.05); }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .bag-icon { position: relative; cursor: pointer; background: #ff9900; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .bag-icon i { font-size: 24px; color: white; }
+        .bag-icon:hover { background: #e68a00; transform: scale(1.05); }
+        .bag-count { position: absolute; top: -8px; right: -8px; background: #c0392b; color: white; border-radius: 50%; width: 24px; height: 24px; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+
+        .bag-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1500; overflow-y: auto; }
+        .bag-iframe { width: 100%; height: 100%; border: none; }
+        .bag-close-btn { position: fixed; top: 20px; right: 20px; width: 45px; height: 45px; background: #ff9900; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1600; color: white; font-size: 20px; }
+        .bag-close-btn:hover { background: #e68a00; }
+
+        .toast-msg { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #2c3e2f; color: white; padding: 12px 28px; border-radius: 50px; z-index: 3500; display: none; font-weight: 500; white-space: nowrap; }
+        @media (max-width: 650px) { .toast-msg { white-space: normal; width: 90%; text-align: center; } }
+        
+        html { scroll-behavior: smooth; }
+        
+        .logo-text {
+            background: linear-gradient(45deg, #ff9900, #ffcc00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <header class="flex items-center justify-between px-4 md:px-12 py-4">
+        <div class="flex items-center space-x-3 cursor-pointer hover:scale-105 transition" onclick="window.location.href='index.html'">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-r from-orange-500 to-yellow-500 flex items-center justify-center text-white text-xl font-bold shadow-md">MB</div>
+            <span class="text-xl md:text-2xl font-extrabold tracking-wider">New Mr<span class="text-[#ff9900]">Burger</span></span>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav hidden md:flex items-center space-x-6 font-medium">
+            <a href="#home" class="nav-item">Home</a>
+            <div class="dropdown">
+                <div class="dropdown-btn">
+                    Menu <i class="fas fa-chevron-down text-[10px] transition-transform"></i>
+                </div>
+                <div class="dropdown-content">
+                    <a href="biryani.html">🍗 Chicken Biryani</a>
+                    <a href="burger.html">🍔 Special Burger</a>
+                    <a href="pizza.html">🍕 Fajita Pizza</a>
+                </div>
+            </div>
+            <a href="Aboutt.html" class="nav-item">About</a>
+            <a href="contact.html" class="nav-item">Contact</a>
+        </nav>
+        
+        <div class="flex items-center space-x-4">
+            <button id="theme-toggle" class="text-2xl hover:scale-110 transition cursor-pointer">🌙</button>
+            <div class="bag-icon" id="shoppingBagIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="bag-count" id="cartBadge">0</span>
+            </div>
+            <div class="menu-toggle md:hidden" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-nav-item">🏠 Home</a>
+        <div class="mobile-dropdown" id="mobileDropdown">
+            <div class="mobile-dropdown-btn">
+                🍔 Menu <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="mobile-dropdown-content">
+                <a href="biryani.html">🍗 Chicken Biryani</a>
+                <a href="burger.html">🍔 Special Burger</a>
+                <a href="pizza.html">🍕 Fajita Pizza</a>
+            </div>
+        </div>
+        <a href="#gallery" class="mobile-nav-item">📸 Gallery</a>
+        <a href="#contact" class="mobile-nav-item">📞 Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex flex-col-reverse lg:flex-row items-center justify-between px-6 md:px-12 pt-32 pb-40">
+        <div class="w-full lg:w-1/2 space-y-6 z-10 text-center lg:text-left mt-10 lg:mt-0">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight">
+                Be The Fastest In <br />
+                Delivering Your <span class="text-orange-500">Food</span>
+            </h1>
+            <p class="text-base md:text-lg opacity-80 max-w-md mx-auto lg:mx-0">
+                Craving a juicy, mouth-watering burger? New Mr Burger brings the best flavors right to your doorstep. Hot, fresh, and lightning fast!
+            </p>
+            <div class="flex gap-4 justify-center lg:justify-start pt-4">
+                <button onclick="document.getElementById('Menu').scrollIntoView({behavior:'smooth'})" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 md:px-8 py-3 rounded-full shadow-lg transition hover:-translate-y-1">
+                    Order Now
+                </button>
+                <button class="flex items-center gap-2 border-2 border-orange-500 text-orange-500 font-bold px-6 md:px-8 py-3 rounded-full hover:bg-orange-500 hover:text-white transition">
+                    <i class="fas fa-play"></i> Watch Video
+                </button>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-1/2 flex items-center justify-center relative z-10">
+            <div class="absolute top-0 right-10 w-16 h-16 bg-orange-400 rounded-full opacity-50 blur-sm float-anim-delay"></div>
+            <div class="absolute bottom-10 left-10 w-24 h-24 bg-yellow-400 rounded-full opacity-50 blur-sm float-anim"></div>
+            <div class="relative flex flex-col items-center">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=400&fit=crop" 
+                     alt="Main Food" class="w-48 h-48 md:w-80 md:h-80 rounded-full object-cover shadow-2xl border-4 border-white float-anim" />
+                <div class="flex gap-4 mt-[-30px] md:mt-[-40px] z-20">
+                    <img src="https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=200&h=200&fit=crop" 
+                         alt="Dish 1" class="w-24 h-24 md:w-40 md:h-40 rounded-full object-cover shadow-xl border-4 border-white float-anim-delay" />
+                    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&h=200&fit=crop" 
+                         alt="Dish 2" class="w-24 h-24 md:w-40 md:h-40 rounded-full object-cover shadow-xl border-4 border-white float-anim" />
+                </div>
+            </div>
+        </div>
+
+        <div class="tape-wrapper">
+            <div class="tape-text">
+                🍔 🍕 🍜 NEW MR BURGER 🌮 🍚 🌯 🍔 🍕 🍜 HOT & SPICY 🌮 🍚 🌯 🍔 🍕 🍜 NEW MR BURGER 🌮 🍚 🌯
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Categories -->
+    <section id="Menu" class="py-20 px-4 md:px-12 max-w-7xl mx-auto border-t border-[var(--border-color)]">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-10 text-center">Our Top <span class="text-orange-500">Categories</span></h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            <a href="biryani.html" class="rounded-2xl overflow-hidden block bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 duration-300">
+                <img src="https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=800&h=400&fit=crop" class="w-full h-48 md:h-56 object-cover">
+                <div class="p-4 md:p-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl md:text-2xl font-bold">Chicken Biryani</h3>
+                        <span class="bg-orange-100 text-orange-600 text-xs font-bold px-2 py-1 rounded">Popular</span>
+                    </div>
+                    <p class="opacity-70 text-sm mb-4">5kg to 100kg (0.5kg steps)</p>
+                    <div class="text-orange-500 font-bold text-base md:text-lg flex items-center gap-2">
+                        View Options <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <a href="burger.html" class="rounded-2xl overflow-hidden block bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 duration-300">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=400&fit=crop" class="w-full h-48 md:h-56 object-cover">
+                <div class="p-4 md:p-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl md:text-2xl font-bold">Mr. Special Burger</h3>
+                        <span class="bg-orange-100 text-orange-600 text-xs font-bold px-2 py-1 rounded">Best Seller</span>
+                    </div>
+                    <p class="opacity-70 text-sm mb-4">Beef/Chicken options & Add-ons</p>
+                    <div class="text-orange-500 font-bold text-base md:text-lg flex items-center gap-2">
+                        View Options <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </a>
+
+            <a href="pizza.html" class="rounded-2xl overflow-hidden block bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition transform hover:-translate-y-2 duration-300">
+                <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=800&h=400&fit=crop" class="w-full h-48 md:h-56 object-cover">
+                <div class="p-4 md:p-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-xl md:text-2xl font-bold">Fajita Pizza</h3>
+                        <span class="bg-orange-100 text-orange-600 text-xs font-bold px-2 py-1 rounded">New</span>
+                    </div>
+                    <p class="opacity-70 text-sm mb-4">Small, Medium, Large sizes</p>
+                    <div class="text-orange-500 font-bold text-base md:text-lg flex items-center gap-2">
+                        View Options <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="marquee-container mt-10 border-t border-[var(--border-color)]">
+        <h2 class="text-center text-2xl md:text-3xl font-extrabold mb-8">Fresh & <span class="text-orange-500">Delicious</span></h2>
+        <div class="marquee-track">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&h=200&fit=crop" alt="Burger">
+            <img src="https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=300&h=200&fit=crop" alt="Biryani">
+            <img src="https://images.unsplash.com/photo-1548943487-a2e4f43b4850?w=300&h=200&fit=crop" alt="Pizza">
+            <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=300&h=200&fit=crop" alt="Karahi">
+            <img src="https://images.unsplash.com/photo-1615719413546-198b25453f85?w=300&h=200&fit=crop" alt="Drinks">
+            <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=300&h=200&fit=crop" alt="Fries">
+            <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=300&h=200&fit=crop" alt="Platter">
+        </div>
+    </section>
+
+    <!-- Shopping Bag Page -->
+    <div class="bag-page" id="bagPage">
+        <div class="bag-close-btn" id="closeBagPageBtn"><i class="fas fa-times"></i></div>
+        <iframe id="bagIframe" src="Card.html" style="width: 100%; height: 100%; border: none;"></iframe>
+    </div>
+
+    <div class="toast-msg" id="toastMessage"></div>
+
+    <footer id="contact" class="pt-12 md:pt-20 pb-6 px-4 md:px-12 backdrop-blur-md mt-10" style="border-top: 1px solid var(--border-color); background: var(--glass-bg);">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-r from-orange-500 to-yellow-500 flex items-center justify-center text-white text-xl font-bold">MB</div>
+                    <span class="text-xl font-extrabold">New Mr<span class="text-[#ff9900]">Burger</span></span>
+                </div>
+                <p class="opacity-80 text-sm">The fastest food delivery service in Karachi. Fresh, hot, and delicious food delivered to your doorstep.</p>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                <ul class="space-y-2 opacity-80 text-sm">
+                    <li><a href="#home" class="hover:text-orange-500 transition">Home</a></li>
+                    <li><a href="#Menu" class="hover:text-orange-500 transition">Our Menu</a></li>
+                    <li><a href="#gallery" class="hover:text-orange-500 transition">Gallery</a></li>
+                    <li><a href="#contact" class="hover:text-orange-500 transition">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4">Contact Us</h3>
+                <ul class="space-y-3 opacity-80 text-sm">
+                    <li class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-orange-500"></i><span>Food Street, DHA Phase 8, Karachi</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-orange-500"></i><span>+92 349 3616878</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-envelope text-orange-500"></i><span>order@newmrburger.com</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="https://www.facebook.com/share/1FaEbUzAB7/?mibextid=wwXIfr" class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-[var(--border-color)] hover:bg-[#1877F2] hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-[var(--border-color)] hover:bg-[#E4405F] hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-[var(--border-color)] hover:bg-[#25D366] hover:text-white transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-[var(--border-color)] hover:bg-[#1DA1F2] hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 md:mt-12 pt-6 border-t border-[var(--border-color)] text-center opacity-70 text-sm">
+            <p>&copy; 2025 New Mr Burger. All rights reserved. | Fastest Food Delivery in Karachi</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileDropdown = document.getElementById('mobileDropdown');
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+        
+        if (mobileDropdown) {
+            const dropdownBtn = mobileDropdown.querySelector('.mobile-dropdown-btn');
+            dropdownBtn.addEventListener('click', () => {
+                mobileDropdown.classList.toggle('open');
+            });
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-nav-item, .mobile-dropdown-content a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Theme Toggle
+        const themeBtn = document.getElementById("theme-toggle");
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("dark");
+            themeBtn.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+        });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+        let cursorX = window.innerWidth / 2, cursorY = window.innerHeight / 2;
+        
+        window.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.transform = `translate(${cursorX}px, ${cursorY}px) translate(-50%, -50%)`;
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        document.querySelectorAll('a, button, .nav-item, .mobile-nav-item, .bag-icon, .dropdown-btn').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                if (window.innerWidth > 768) {
+                    cursor.style.width = '40px';
+                    cursor.style.height = '40px';
+                    cursor.style.background = 'transparent';
+                    cursor.style.border = '2px solid #ff9900';
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                if (window.innerWidth > 768) {
+                    cursor.style.width = '20px';
+                    cursor.style.height = '20px';
+                    cursor.style.background = 'linear-gradient(45deg, #ffcc00, #ff6600)';
+                    cursor.style.border = 'none';
+                }
+            });
+        });
+
+        // Cart Functions
+        let cartItems = [];
+        function loadCart() {
+            const saved = localStorage.getItem('biryani_orders_list');
+            cartItems = saved ? JSON.parse(saved) : [];
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.innerText = cartItems.length;
+        }
+        
+        function saveCart() {
+            localStorage.setItem('biryani_orders_list', JSON.stringify(cartItems));
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.innerText = cartItems.length;
+        }
+
+        window.addEventListener('storage', (e) => { 
+            if (e.key === 'biryani_orders_list') loadCart(); 
+        });
+        
+        window.addEventListener('message', (e) => {
+            if (e.data?.type === 'GET_ORDERS') {
+                e.source.postMessage({ type: 'ORDERS_DATA', orders: cartItems }, '*');
+            }
+            if (e.data?.type === 'CLEAR_BAG') { 
+                cartItems = []; 
+                saveCart(); 
+            }
+        });
+
+        function openBagPage() {
+            const bagPage = document.getElementById('bagPage');
+            const iframe = document.getElementById('bagIframe');
+            bagPage.style.display = 'block';
+            iframe.src = iframe.src;
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeBagPage() {
+            document.getElementById('bagPage').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        const bagIcon = document.getElementById('shoppingBagIcon');
+        const closeBagBtn = document.getElementById('closeBagPageBtn');
+        const bagPage = document.getElementById('bagPage');
+        
+        if (bagIcon) bagIcon.addEventListener('click', openBagPage);
+        if (closeBagBtn) closeBagBtn.addEventListener('click', closeBagPage);
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === bagPage) closeBagPage();
+        });
+
+        loadCart();
+        
+        console.log("✅ New Mr Burger Website Loaded Successfully!");
+        console.log("📱 All images fixed, smooth scroll working, dark mode ready");
+    </script>
+</body>
+</html>

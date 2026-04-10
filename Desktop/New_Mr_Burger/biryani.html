@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>  New-Mr_burgar- Deghi Biryani (5kg to 100kg)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="shortcut icon" href="download.jpg" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fffaf5; color: #1a1a2e; }
+
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(15px); box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08); z-index: 1000; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+        @media (min-width: 768px) { .navbar { padding: 12px 40px; } }
+        
+        .logo { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.3s; }
+        .logo:hover { transform: scale(1.05); }
+        .logo i { font-size: 24px; color: #e67e22; }
+        .logo span { font-size: 18px; font-weight: 800; color: #e67e22; }
+        @media (min-width: 768px) { .logo i { font-size: 28px; } .logo span { font-size: 22px; } }
+        
+        .nav-links { display: none; gap: 20px; }
+        @media (min-width: 768px) { .nav-links { display: flex; } }
+        
+        .nav-item { position: relative; color: #1e2a2e; text-decoration: none; font-weight: 600; padding-bottom: 5px; }
+        .nav-item:hover { color: #e67e22; }
+        .nav-item::after { content: ''; position: absolute; width: 0%; height: 3px; bottom: 0; left: 0; background: #e67e22; transition: 0.3s; }
+        .nav-item:hover::after { width: 100%; }
+
+        .dropdown { position: relative; cursor: pointer; }
+        .dropdown-btn { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+        .dropdown-content { position: absolute; top: 100%; left: 0; background: white; min-width: 180px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease; z-index: 100; border: 1px solid #f0e4d4; }
+        .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-content a { display: block; padding: 12px 18px; color: #1e2a2e; text-decoration: none; font-weight: 500; border-bottom: 1px solid #f0e4d4; }
+        .dropdown-content a:last-child { border-bottom: none; }
+        .dropdown-content a:hover { background: #fff2e9; color: #e67e22; }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle { display: block; font-size: 28px; cursor: pointer; color: #1e2a2e; }
+        @media (min-width: 768px) { .mobile-menu-toggle { display: none; } }
+        
+        .mobile-menu { position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100%; background: white; z-index: 2000; transition: right 0.3s ease; box-shadow: -5px 0 25px rgba(0,0,0,0.1); padding-top: 70px; overflow-y: auto; }
+        .mobile-menu.open { right: 0; }
+        .mobile-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1999; display: none; }
+        .mobile-overlay.active { display: block; }
+        .mobile-nav-item { display: block; padding: 15px 20px; color: #1e2a2e; text-decoration: none; font-weight: 600; border-bottom: 1px solid #f0e4d4; }
+        .mobile-dropdown-btn { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; font-weight: 600; cursor: pointer; border-bottom: 1px solid #f0e4d4; }
+        .mobile-dropdown-content { display: none; background: #fef8f0; }
+        .mobile-dropdown-content a { display: block; padding: 12px 35px; color: #1e2a2e; text-decoration: none; border-bottom: 1px solid #f0e4d4; }
+        .mobile-dropdown.open .mobile-dropdown-content { display: block; }
+
+        .bag-icon { position: relative; cursor: pointer; background: #e67e22; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        @media (min-width: 768px) { .bag-icon { width: 46px; height: 46px; } }
+        .bag-icon i { font-size: 20px; color: white; }
+        @media (min-width: 768px) { .bag-icon i { font-size: 24px; } }
+        .bag-count { position: absolute; top: -8px; right: -8px; background: #c0392b; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 10px; font-weight: bold; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+
+        .hero-simple { margin-top: 70px; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); padding: 40px 20px; text-align: center; }
+        @media (min-width: 768px) { .hero-simple { margin-top: 80px; padding: 50px 30px; } }
+        .hero-simple h1 { font-size: 32px; font-weight: 800; }
+        @media (min-width: 768px) { .hero-simple h1 { font-size: 42px; } }
+        
+        .menu-section { padding: 40px 20px; }
+        @media (min-width: 768px) { .menu-section { padding: 60px 40px; } }
+        .section-title { text-align: center; font-size: 28px; margin-bottom: 35px; }
+        @media (min-width: 768px) { .section-title { font-size: 34px; margin-bottom: 45px; } }
+        
+        .biryani-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        @media (min-width: 768px) { .biryani-grid { gap: 35px; } }
+        
+        .biryani-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); transition: 0.25s ease; border: 1px solid #f3e1d2; }
+        .card-img { height: 180px; overflow: hidden; }
+        @media (min-width: 768px) { .card-img { height: 200px; } }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; }
+        .card-info { padding: 15px; }
+        @media (min-width: 768px) { .card-info { padding: 18px; } }
+        
+        .view-btn { width: 100%; background: #e67e22; border: none; padding: 10px; border-radius: 50px; font-weight: 700; color: white; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; margin-top: 10px; }
+        .view-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 2000; justify-content: center; align-items: center; }
+        .view-modal-content { background: white; width: 90%; max-width: 450px; border-radius: 32px; overflow: hidden; }
+        .stepper-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff2e9; padding: 8px 12px; border-radius: 60px; }
+        .stepper-btn { width: 44px; height: 44px; border-radius: 50%; background: #e67e22; color: white; border: none; font-size: 22px; cursor: pointer; }
+        
+        .bag-page { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white; z-index: 1500; }
+        .bag-iframe { width: 100%; height: 100%; border: none; }
+        .bag-close-btn { position: fixed; top: 15px; right: 15px; width: 40px; height: 40px; background: #e67e22; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1600; }
+        @media (min-width: 768px) { .bag-close-btn { top: 20px; right: 20px; width: 45px; height: 45px; } }
+        
+        .toast-msg { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #2c3e2f; color: white; padding: 10px 20px; border-radius: 50px; z-index: 2500; display: none; font-weight: 500; font-size: 12px; white-space: nowrap; }
+        @media (max-width: 550px) { .toast-msg { white-space: normal; width: 85%; text-align: center; font-size: 11px; } }
+        
+        footer { background: #1e2a2e; color: #d9c2aa; text-align: center; padding: 20px; margin-top: 30px; font-size: 12px; }
+        @media (min-width: 768px) { footer { padding: 28px; font-size: 14px; } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'">
+            <i class="fas fa-utensils"></i>
+            <span>Mr</span><span>Biryani</span>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <div class="dropdown">
+                <div class="dropdown-btn">Menu <i class="fas fa-chevron-down"></i></div>
+                <div class="dropdown-content">
+                    <a href="biryani.html">🍗 Chicken Biryani</a>
+                    <a href="karahi.html">🥘 Beef Karahi</a>
+                    <a href="burger.html">🍔 Special Burger</a>
+                </div>
+            </div>
+             <a href="Aboutt.html" class="nav-item">About</a>
+            <a href="contact.html" class="nav-item">Contact</a>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <div class="bag-icon" id="shoppingBagIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="bag-count" id="bagCountDisplay">0</span>
+            </div>
+            <div class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-nav-item">🏠 Home</a>
+        <div class="mobile-dropdown" id="mobileDropdown">
+            <div class="mobile-dropdown-btn">🍔 Menu <i class="fas fa-chevron-down"></i></div>
+            <div class="mobile-dropdown-content">
+                <a href="biryani.html">🍗 Chicken Biryani</a>
+                <a href="karahi.html">🥘 Beef Karahi</a>
+                <a href="burger.html">🍔 Special Burger</a>
+            </div>
+        </div>
+        <a href="#" class="mobile-nav-item">📸 Gallery</a>
+        <a href="#" class="mobile-nav-item">📞 Contact</a>
+    </div>
+
+    <section class="hero-simple">
+        <h1>Authentic <span>Deghi Biryani</span></h1>
+        <p>5kg to 100kg (0.5kg steps)</p>
+        <div class="badge-kg" style="margin-top: 16px; display: inline-block; background: #ffffffcc; padding: 6px 20px; border-radius: 40px; font-size: 12px;">5kg, 5.5kg, 6kg, 6.5kg ... 100kg</div>
+    </section>
+
+    <section class="menu-section">
+        <h2 class="section-title">Our <span>Biryani</span> Collection</h2>
+        <div class="biryani-grid" id="biryaniGrid"></div>
+    </section>
+
+    <div class="view-modal" id="viewModal">
+        <div class="view-modal-content">
+            <div class="close-view" id="closeViewModalBtn" style="display: flex; justify-content: flex-end; padding: 12px 20px 0; font-size: 28px; cursor: pointer;">&times;</div>
+            <img id="modalImage" class="view-modal-img" style="width: 100%; height: 200px; object-fit: cover;">
+            <div class="view-modal-body" style="padding: 20px;">
+                <h3 id="modalName" style="font-size: 1.8rem; font-weight: 800;">Chicken Biryani</h3>
+                <div class="view-price" id="modalPrice" style="font-size: 2rem; font-weight: 800; color: #e67e22; margin: 10px 0;">Rs. 0</div>
+                <div class="stepper-wrapper">
+                    <button class="stepper-btn" id="decrementKg">−</button>
+                    <div class="stepper-value" id="stepperKgValue" style="font-size: 1.4rem; font-weight: 800;">5.0 <span>kg</span></div>
+                    <button class="stepper-btn" id="incrementKg">+</button>
+                </div>
+                <button class="add-to-bag-view" id="addFromViewBtn" style="width: 100%; background: #27ae60; padding: 14px; border: none; border-radius: 60px; font-weight: 800; color: white; margin-top: 20px; cursor: pointer;"><i class="fas fa-shopping-bag"></i> Add to Bag</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bag-page" id="bagPage">
+        <div class="bag-close-btn" id="closeBagPageBtn"><i class="fas fa-times"></i></div>
+        <iframe class="bag-iframe" id="bagIframe" src="Card.html"></iframe>
+    </div>
+
+    <div class="toast-msg" id="toastMessage"></div>
+    <footer><i class="fas fa-fire"></i> Deghi Style Biryani | 5kg to 100kg (0.5kg steps)</footer>
+
+    <script>
+        const biryaniList = [
+            { id: 1, name: "Chicken Deghi Biryani", pricePerKg: 680, image: "https://images.unsplash.com/photo-1589302168068-964664d93cb0?w=500&h=350&fit=crop" },
+            { id: 2, name: "Mutton Deghi Biryani", pricePerKg: 1250, image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&h=350&fit=crop" },
+            { id: 3, name: "Beef Biryani", pricePerKg: 920, image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=500&h=350&fit=crop" },
+            { id: 4, name: "Sindhi Biryani", pricePerKg: 750, image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&h=350&fit=crop" },
+            { id: 5, name: "Hyderabadi Kacchi Biryani", pricePerKg: 1320, image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&h=350&fit=crop" },
+            { id: 6, name: "Chicken Tikka Biryani", pricePerKg: 890, image: "https://images.unsplash.com/photo-1626779836372-911ce6515fc3?w=500&h=350&fit=crop" },
+            { id: 7, name: "Special Kacchi Biryani", pricePerKg: 1450, image: "https://images.unsplash.com/photo-1603048297172-c92544798d5e?w=500&h=350&fit=crop" },
+            { id: 8, name: "White Chicken Biryani", pricePerKg: 780, image: "https://images.unsplash.com/photo-1548943487-a2e4f43b4850?w=500&h=350&fit=crop" }
+        ];
+
+        let bagItems = [];
+
+        function loadCart() {
+            const saved = localStorage.getItem('biryani_orders_list');
+            bagItems = saved ? JSON.parse(saved) : [];
+            document.getElementById('bagCountDisplay').innerText = bagItems.length;
+        }
+
+        function saveCart() {
+            localStorage.setItem('biryani_orders_list', JSON.stringify(bagItems));
+            document.getElementById('bagCountDisplay').innerText = bagItems.length;
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'ORDERS_DATA', orders: bagItems }, '*');
+            }
+        }
+
+        function showToast(msg, bg) {
+            const toast = document.getElementById('toastMessage');
+            toast.style.backgroundColor = bg;
+            toast.innerText = msg;
+            toast.style.display = "block";
+            setTimeout(() => toast.style.display = "none", 2000);
+        }
+
+        function addToBag(biryani, kg) {
+            if (kg < 5) return showToast("Minimum 5kg required", "#c0392b");
+            if (kg > 100) return showToast("Maximum 100kg", "#c0392b");
+            const existing = bagItems.findIndex(i => i.id === biryani.id);
+            const total = biryani.pricePerKg * kg;
+            if (existing !== -1) {
+                bagItems[existing].weightKg = kg;
+                bagItems[existing].totalPrice = total;
+                showToast(`${biryani.name} updated to ${kg} kg`, "#e67e22");
+            } else {
+                bagItems.push({ id: biryani.id, name: biryani.name, weightKg: kg, totalPrice: total, pricePerKg: biryani.pricePerKg, image: biryani.image });
+                showToast(`${biryani.name} (${kg} kg) added`, "#27ae60");
+            }
+            saveCart();
+        }
+
+        function generateCards() {
+            const grid = document.getElementById('biryaniGrid');
+            grid.innerHTML = biryaniList.map(b => `
+                <div class="biryani-card">
+                    <div class="card-img"><img src="${b.image}"></div>
+                    <div class="card-info">
+                        <div class="biryani-name" style="font-size: 1.3rem; font-weight: 800;"><i class="fas fa-drumstick-bite"></i> ${b.name}</div>
+                        <div class="price-tag" style="font-size: 1.4rem; font-weight: 800; color: #e67e22;">Rs. ${b.pricePerKg}<small style="font-size: 0.8rem;">/kg</small></div>
+                        <button class="view-btn" data-id="${b.id}"><i class="fas fa-eye"></i> View Details</button>
+                    </div>
+                </div>
+            `).join('');
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                const id = parseInt(btn.dataset.id);
+                btn.addEventListener('click', () => openModal(biryaniList.find(b => b.id === id)));
+            });
+        }
+
+        let currentBiryani = null, currentKg = 5;
+        function openModal(b) {
+            currentBiryani = b; currentKg = 5;
+            document.getElementById('modalImage').src = b.image;
+            document.getElementById('modalName').innerText = b.name;
+            updateModal();
+            document.getElementById('viewModal').style.display = 'flex';
+        }
+        function updateModal() {
+            document.getElementById('stepperKgValue').innerHTML = currentKg.toFixed(1) + ' kg';
+            document.getElementById('modalPrice').innerHTML = `Rs. ${(currentBiryani.pricePerKg * currentKg).toLocaleString()}`;
+        }
+        function incKg() { if (currentKg + 0.5 <= 100) { currentKg += 0.5; updateModal(); } }
+        function decKg() { if (currentKg - 0.5 >= 5) { currentKg -= 0.5; updateModal(); } }
+
+        function openBag() {
+            document.getElementById('bagPage').style.display = 'block';
+            document.getElementById('bagIframe').src = document.getElementById('bagIframe').src;
+            document.body.style.overflow = 'hidden';
+        }
+        function closeBag() {
+            document.getElementById('bagPage').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileDropdown = document.getElementById('mobileDropdown');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        mobileOverlay.addEventListener('click', closeMobileMenu);
+        mobileDropdown.querySelector('.mobile-dropdown-btn').addEventListener('click', () => {
+            mobileDropdown.classList.toggle('open');
+        });
+
+        document.getElementById('shoppingBagIcon').addEventListener('click', openBag);
+        document.getElementById('closeBagPageBtn').addEventListener('click', closeBag);
+        document.getElementById('closeViewModalBtn').addEventListener('click', () => document.getElementById('viewModal').style.display = 'none');
+        document.getElementById('addFromViewBtn').addEventListener('click', () => { addToBag(currentBiryani, currentKg); document.getElementById('viewModal').style.display = 'none'; });
+        document.getElementById('incrementKg').addEventListener('click', incKg);
+        document.getElementById('decrementKg').addEventListener('click', decKg);
+        window.addEventListener('click', (e) => { if (e.target === document.getElementById('viewModal')) document.getElementById('viewModal').style.display = 'none'; });
+
+        window.addEventListener('storage', (e) => { if (e.key === 'biryani_orders_list') loadCart(); });
+        window.addEventListener('message', (e) => { if (e.data?.type === 'GET_ORDERS') e.source.postMessage({ type: 'ORDERS_DATA', orders: bagItems }, '*'); });
+
+        generateCards();
+        loadCart();
+    </script>
+</body>
+</html>

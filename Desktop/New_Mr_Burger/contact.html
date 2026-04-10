@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Foodie Haven</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        /* --- Global Styles --- */
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #ffa502;
+            --text-dark: #2f3542;
+            --text-light: #747d8c;
+            --bg-light: #f1f2f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            height: 50vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* --- Contact Info Cards --- */
+        .contact-info-section {
+            padding: 60px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: -80px; /* Overlaps with hero section slightly */
+            position: relative;
+            z-index: 10;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .info-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .info-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* --- Contact Form & Map Section --- */
+        .contact-main {
+            padding: 50px 10% 100px;
+            display: flex;
+            gap: 50px;
+        }
+
+        /* Form Styling */
+        .contact-form-container {
+            flex: 1;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .contact-form-container h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .contact-form-container > p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--text-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Map Styling */
+        .map-container {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-height: 400px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .contact-main {
+                flex-direction: column;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .hero-section h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <h1 data-aos="fade-down" data-aos-duration="1000">Get In Touch</h1>
+        <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Have a question or want to book a table? We're here for you!</p>
+    </section>
+
+    <!-- Info Cards Section -->
+    <section class="contact-info-section">
+        <div class="info-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+            <i class="fa-solid fa-location-dot"><a href="https://www.facebook.com/share/1FaEbUzAB7/?mibextid=wwXIfr"></a></i>
+            <h3>Visit Us</h3>
+            <p>123 Foodie Street, Gulberg<br>Lahore, Pakistan</p>
+        </div>
+
+        <div class="info-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+            <i class="fa-solid fa-phone-volume"></i>
+            <h3>Call Us</h3>
+            <p>+92 300 1234567<br>+92 42 12345678</p>
+        </div>
+
+        <div class="info-card" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+            <i class="fa-solid fa-clock"></i>
+            <h3>Opening Hours</h3>
+            <p>Mon - Sun: 11:00 AM - 11:00 PM<br>Fridays: 2:00 PM - 12:00 AM</p>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map Section -->
+    <section class="contact-main">
+        
+        <!-- Form -->
+        <div class="contact-form-container" data-aos="fade-right" data-aos-duration="1000">
+            <h2>Send us a Message</h2>
+            <p>Menu ke baare mein sawal hai ya catering service chahiye? Hamein message karein!</p>
+            
+            <form action="#">
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" placeholder="Subject (e.g. Table Booking, Feedback)" required>
+                </div>
+
+                <div class="form-group">
+                    <textarea rows="6" placeholder="Your Message Here..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message <i class="fa-solid fa-paper-plane" style="margin-left: 8px;"></i></button>
+            </form>
+        </div>
+
+        <!-- Google Map Embedded -->
+        <div class="map-container" data-aos="fade-left" data-aos-duration="1000">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108849.25586617066!2d74.25266858160002!3d31.51000109015949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+    </section>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            once: true, // Animation ek baar chale gi
+            offset: 50 // Thora sa scroll hone pe form animate hoga
+        });
+    </script>
+
+</body>
+</html>
+
